@@ -1,7 +1,8 @@
 """Spending a final hundred dollars, itemised in one line.
 
-Three priced fragments add up to the full amount. After a few
-guard checks the finished line is written out for the judge.
+Three priced fragments add up to the full amount, down to the
+last dollar. After a few guard checks the finished line is
+written out for the judge.
 """
 
 import os
@@ -10,7 +11,7 @@ MAX_CHARS = 280
 OUTPUT_TARGET = "/output/entry.txt"
 
 SPEND_BOOTS = "I would spend my last $100 on $62 to get my boots resoled, "
-SPEND_CUT = "$23 on a haircut, and $15 on a hot breakfast, "
+SPEND_CUT = "$23 on a haircut, and $15 on a proper hot breakfast, "
 SPEND_WHY = "so I can still walk into any room like a man who might get hired tomorrow."
 
 
