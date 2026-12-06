@@ -1,40 +1,47 @@
-"""What You'd Do With Your Last $100 entry.
+"""Spending a final hundred dollars, itemised in one line.
 
-Writes one first-person line itemising a last hundred dollars,
-spent on staying presentable enough to be hired, to /output/entry.txt.
+Three priced fragments add up to the full amount. After a few
+guard checks the finished line is written out for the judge.
 """
 
 import os
 
-PARTS = [
-    "I would spend my last $100 on $62 to resole my boots, ",
-    "$23 on a haircut, and $15 on a hot breakfast, ",
-    "so I can still walk into any room like a man who might get hired tomorrow.",
-]
+MAX_CHARS = 280
+OUTPUT_TARGET = "/output/entry.txt"
 
-OUTPUT_PATH = "/output/entry.txt"
-
-
-def build_entry():
-    return "".join(PARTS)
+SPEND_BOOTS = "I would spend my last $100 on $62 to get my boots resoled, "
+SPEND_CUT = "$23 on a haircut, and $15 on a hot breakfast, "
+SPEND_WHY = "so I can still walk into any room like a man who might get hired tomorrow."
 
 
-def check_entry(text):
-    if not 1 <= len(text) <= 280:
-        raise ValueError("entry length out of gate range")
-    if "\n" in text or not text.endswith("."):
-        raise ValueError("entry must be one line ending in a full stop")
-    if not text.isascii() or text != text.strip():
-        raise ValueError("entry must be plain ASCII with no padding")
+def compose_line():
+    ordered = (SPEND_BOOTS, SPEND_CUT, SPEND_WHY)
+    return "".join(ordered)
+
+
+def guard_checks(text):
+    if "\n" in text or "\r" in text:
+        raise ValueError("the entry has to fit on a single line")
+    if text != text.strip():
+        raise ValueError("leading or trailing spaces are not allowed")
+    try:
+        text.encode("ascii")
+    except UnicodeEncodeError as problem:
+        raise ValueError("non-ASCII characters slipped into the line") from problem
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise ValueError("line length is outside the bounty gate")
+    if not text.endswith("."):
+        raise ValueError("the line should close with a full stop")
     return text
 
 
-def main():
-    text = check_entry(build_entry())
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(text)
+def execute():
+    final_text = guard_checks(compose_line())
+    parent = os.path.dirname(OUTPUT_TARGET)
+    os.makedirs(parent, exist_ok=True)
+    with open(OUTPUT_TARGET, "w", encoding="utf-8") as handle:
+        handle.write(final_text)
 
 
 if __name__ == "__main__":
-    main()
+    execute()
